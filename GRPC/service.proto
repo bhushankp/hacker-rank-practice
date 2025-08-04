@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package GRPC;
+
+option go_package = "./GRPC";
+
+
+
+// Define a User message
+message User {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// Define a request and response message for the service
+message UserRequest {
+  int32 id = 1;
+}
+
+message UserResponse {
+  User user = 1;
+}
+
+// Define the service
+service UserService {
+  // Unary RPC call (Request/Response)
+  rpc GetUser(UserRequest) returns (UserResponse) {}
+}
